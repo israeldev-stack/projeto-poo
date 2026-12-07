@@ -1,19 +1,41 @@
-DESCRIÇÃO DETALHADA DE TODO O PROJETO A soma total de todas as avaliações para este projeto resulta em 4,0 (40% da nota da G2)
+# Bem Lembrado!
 
-O Projeto final desta disciplina consiste em escrever um sistema completo para resolver algum problema. O grupo escolhe qual problema irá implementar.
+Sistema de acompanhamento de pacientes, cuidadores, medicamentos e administrações de doses.
+Cada paciente é vinculado a um cuidador responsável no momento do cadastro. Um cuidador pode acompanhar vários pacientes.
 
-A implementação deve ser feita 100% em python orientado à objetos e deverá ter, necessariamente, os seguintes requisitos:
+## Executar o programa Python
 
-Pelo menos 5 classes Pelo menos 1 caso de: herança polimorfismo associação método privado atributo privado Programa principal deve criar pelo menos dois objetos Tudo no sistema deve ser implementado. O grupo pode usar bibliotecas gráficas para melhorar o visual.
+Na raiz do projeto, execute:
 
-O trabalho terá várias etapas, avaliada interindividualmente pelo professor e com orientações de melhorias em cada uma:
+```bash
+python main.py
+```
 
-15/10 - Definição dos grupos (até 4 integrantes). Configuração no Lex. Pesquisa por uma implementação.
+## Abrir a interface web
 
-22/10 - Etapa 1. Entrega da proposta.
+Abra `web/index.html` em um navegador. A interface funciona no navegador e guarda os dados no armazenamento local desse navegador; os cadastros não são compartilhados com a execução do programa Python.
 
-29/10 - Etapa 2. Entrega de parte da documentação. Diagrama de classes, exemplo de telas e forma de interação com o usuário.
+## Estrutura do projeto
 
-05/11 - Etapa 3. Entrega final de toda a documentação. Demonstração, em aula, para o professor, do estado atual do projeto.
+```text
+.
+├── bem_lembrado/       # Módulos e classes Python
+├── docs/               # PDFs e documentação do projeto
+├── web/                # Página da aplicação
+│   ├── css/
+│   └── js/
+├── main.py             # Ponto de entrada compatível com python main.py
+└── README.md
+```
 
-19/11 - Final. Entrega final do projeto. Apresentação, em aula, com demonstração. Preparação de slides de apresentação.
+## Requisitos acadêmicos
+
+O projeto final da disciplina consiste em escrever um sistema completo para resolver um problema escolhido pelo grupo. A implementação deve ser orientada a objetos em Python e incluir pelo menos cinco classes, herança, polimorfismo, associação, método e atributo privados, além de criar pelo menos dois objetos no programa principal.
+
+O trabalho foi desenvolvido nas seguintes etapas:
+
+- 15/10 — definição dos grupos e pesquisa por uma implementação;
+- 22/10 — entrega da proposta;
+- 29/10 — documentação parcial, diagrama de classes, telas e interação;
+- 05/11 — documentação final e demonstração do estado do projeto;
+- 19/11 — entrega e apresentação final.

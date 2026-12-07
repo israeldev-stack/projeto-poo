@@ -1,4 +1,4 @@
-from pessoa import Pessoa
+from .pessoa import Pessoa
 
 class Cuidador(Pessoa):
     def __init__(self, nome, idade, telefone, especialidade):

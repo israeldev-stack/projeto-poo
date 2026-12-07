@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Bem Lembrado! — cuidado em dia</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="Bem Lembrado, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 5.5v29M5.5 20h29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <span class="brand-name">Bem <strong>Lembrado!</strong><small>cuidado em dia</small></span>
+      </a>
+
+      <div class="nav-caption">MENU PRINCIPAL</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="inicio"><span class="nav-icon">⌂</span>Visão geral</button>
+        <button class="nav-link" data-view="pacientes"><span class="nav-icon">♡</span>Pacientes</button>
+        <button class="nav-link" data-view="cuidadores"><span class="nav-icon">♧</span>Cuidadores</button>
+        <button class="nav-link" data-view="medicamentos"><span class="nav-icon">▤</span>Medicamentos</button>
+        <button class="nav-link" data-view="registros"><span class="nav-icon">◷</span>Registros de doses</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Um cuidado de cada vez.</strong>
+          <p>Organize a rotina e acompanhe cada dose com tranquilidade.</p>
+        </div>
+        <div class="sidebar-credit">BEM LEMBRADO! <span>•</span> CUIDAR É LEMBRAR</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Bem Lembrado!</span><b>/</b><strong id="breadcrumb-current">Visão geral</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="user-avatar" aria-hidden="true">BL</span>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-inicio" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">SEU PAINEL DE CUIDADOS</p>
+              <h1 id="welcome-title">Cuidar fica mais leve <span>♡</span></h1>
+              <p class="welcome-copy">Acompanhe pessoas, medicamentos e cada dose em um só lugar.</p>
+            </div>
+            <button class="button button-primary" data-open-form="registro"><span>＋</span> Registrar uma dose</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon icon-lilac">♡</div>
+              <div><p>Pacientes</p><strong id="stat-pacientes">0</strong><small>pessoas acompanhadas</small></div>
+              <span class="stat-spark spark-lilac">⌁</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-blue">♧</div>
+              <div><p>Cuidadores</p><strong id="stat-cuidadores">0</strong><small>na equipe de cuidado</small></div>
+              <span class="stat-spark spark-blue">⌁</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-peach">▤</div>
+              <div><p>Medicamentos</p><strong id="stat-medicamentos">0</strong><small>em acompanhamento</small></div>
+              <span class="stat-spark spark-peach">⌁</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon icon-green">✓</div>
+              <div><p>Doses realizadas</p><strong id="stat-realizadas">0</strong><small>registros no total</small></div>
+              <span class="stat-spark spark-green">⌁</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel schedule-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">ROTINA DE CUIDADO</p><h2>Horários dos medicamentos</h2></div>
+                <button class="text-button" data-navigate="medicamentos">Ver medicamentos <span>→</span></button>
+              </div>
+              <div id="schedule-list" class="schedule-list"></div>
+            </section>
+            <section class="panel stock-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Estoque baixo</h2></div>
+                <span class="counter-pill" id="low-stock-count">0</span>
+              </div>
+              <div id="low-stock-list" class="low-stock-list"></div>
+            </section>
+          </div>
+
+          <section class="panel recent-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">ATIVIDADE</p><h2>Registros recentes</h2></div>
+              <button class="text-button" data-navigate="registros">Ver todos <span>→</span></button>
+            </div>
+            <div id="recent-list"></div>
+          </section>
+
+          <footer class="page-footer">Cada pequeno lembrete faz diferença <span>♡</span></footer>
+        </section>
+
+        <section class="view" id="view-pacientes" aria-labelledby="patients-title">
+          <div class="section-header">
+            <div><p class="eyebrow">PESSOAS ACOMPANHADAS</p><h1 id="patients-title">Pacientes</h1><p class="welcome-copy">Informações e contatos importantes para o cuidado.</p></div>
+            <button class="button button-primary" data-open-form="paciente"><span>＋</span> Novo paciente</button>
+          </div>
+          <div class="list-toolbar"><label class="search-box"><span>⌕</span><input id="search-pacientes" type="search" placeholder="Buscar paciente..." aria-label="Buscar paciente"></label><span class="list-count" id="count-pacientes"></span></div>
+          <div class="cards-grid" id="list-pacientes"></div>
+        </section>
+
+        <section class="view" id="view-cuidadores" aria-labelledby="caregivers-title">
+          <div class="section-header">
+            <div><p class="eyebrow">EQUIPE DE CUIDADO</p><h1 id="caregivers-title">Cuidadores</h1><p class="welcome-copy">Pessoas responsáveis por acompanhar e administrar as doses.</p></div>
+            <button class="button button-primary" data-open-form="cuidador"><span>＋</span> Novo cuidador</button>
+          </div>
+          <div class="list-toolbar"><label class="search-box"><span>⌕</span><input id="search-cuidadores" type="search" placeholder="Buscar cuidador..." aria-label="Buscar cuidador"></label><span class="list-count" id="count-cuidadores"></span></div>
+          <div class="cards-grid" id="list-cuidadores"></div>
+        </section>
+
+        <section class="view" id="view-medicamentos" aria-labelledby="medications-title">
+          <div class="section-header">
+            <div><p class="eyebrow">TRATAMENTOS E ESTOQUE</p><h1 id="medications-title">Medicamentos</h1><p class="welcome-copy">Consulte doses, horários e unidades disponíveis.</p></div>
+            <button class="button button-primary" data-open-form="medicamento"><span>＋</span> Novo medicamento</button>
+          </div>
+          <div class="list-toolbar"><label class="search-box"><span>⌕</span><input id="search-medicamentos" type="search" placeholder="Buscar medicamento..." aria-label="Buscar medicamento"></label><span class="list-count" id="count-medicamentos"></span></div>
+          <div class="cards-grid" id="list-medicamentos"></div>
+        </section>
+
+        <section class="view" id="view-registros" aria-labelledby="records-title">
+          <div class="section-header">
+            <div><p class="eyebrow">HISTÓRICO DE ADMINISTRAÇÃO</p><h1 id="records-title">Registros de doses</h1><p class="welcome-copy">Acompanhe o status e as observações de cada administração.</p></div>
+            <button class="button button-primary" data-open-form="registro"><span>＋</span> Registrar uma dose</button>
+          </div>
+          <div class="list-toolbar"><label class="search-box"><span>⌕</span><input id="search-registros" type="search" placeholder="Buscar por medicamento ou cuidador..." aria-label="Buscar registro"></label><span class="list-count" id="count-registros"></span></div>
+          <div class="panel records-panel"><div id="list-registros"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="form-dialog" id="form-dialog" aria-labelledby="dialog-title">
+    <form id="entity-form" novalidate>
+      <div class="dialog-heading">
+        <div><p class="eyebrow">BEM LEMBRADO!</p><h2 id="dialog-title">Novo cadastro</h2></div>
+        <button type="button" class="close-button" id="close-dialog" aria-label="Fechar">×</button>
+      </div>
+      <div class="form-fields" id="form-fields"></div>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-dialog">Cancelar</button><button type="submit" class="button button-primary" id="submit-form">Salvar cadastro</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
